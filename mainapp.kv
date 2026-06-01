@@ -1,0 +1,86 @@
+<MainScreen>:
+
+    GridLayout:
+        cols: 1
+        size_hint: 1, 1
+        spacing: 10
+        GridLayout:
+            cols: 2
+            Button:
+                text: "Release motion"
+                on_press: print("release motor")
+
+            Button:
+                text: "Lock motion"
+
+        GridLayout:
+            cols: 7
+            size_hint: 1, 1
+            spacing: 10
+
+            Button:
+                text: "J1"
+            Button:
+                text: "J2"
+            Button:
+                text: "J3"
+            Button:
+                text: "J4"
+            Button:
+                text: "J5"
+            Button:
+                text: "J6" 
+            Label:
+                text: ""
+    
+        BoxLayout:
+
+            Button:
+                text: "Save position"
+            
+        Label:
+            text: "Set join angle"
+        
+        GridLayout:
+            cols: 7
+            size_hint: 1, 1
+            spacing: 10
+
+            Button:
+                text: "J1"
+            Button:
+                text: "J2"
+            Button:
+                text: "J3"
+            Button:
+                text: "J4"
+            Button:
+                text: "J5"
+            Button:
+                text: "J6" 
+            Button:
+                text: "Spd"
+
+            TextInput:
+
+            TextInput:
+
+            TextInput:
+
+            TextInput:
+
+            TextInput:
+
+            TextInput:
+
+            TextInput:
+
+        Button:
+            text: "Send angles to robot"
+
+        
+
+            
+    
+
+
