@@ -3,81 +3,297 @@
     GridLayout:
         cols: 1
         size_hint: 1, 1
-        spacing: 10
+        spacing: 5
+        
         GridLayout:
             cols: 2
+            size_hint: 1, 0.2
             Button:
                 text: "Release motion"
-                on_press: print("release motor")
+                on_press: root.servo_off()
 
             Button:
                 text: "Lock motion"
+                on_press: root.servo_on()
 
         GridLayout:
             cols: 7
-            size_hint: 1, 1
-            spacing: 10
+            size_hint: 1, 0.2
+            spacing: 5
 
-            Button:
+            ToggleButton:
+                id: servo_j1
                 text: "J1"
-            Button:
+                state: "down"
+                on_press: root.toggle(1)
+            ToggleButton:
+                id: servo_j2
                 text: "J2"
-            Button:
+                state: "down"
+                on_press: root.toggle(2)
+            ToggleButton:
+                id: servo_j3
                 text: "J3"
-            Button:
+                state: "down"
+                on_press: root.toggle(3)
+            ToggleButton:
+                id: servo_j4
                 text: "J4"
-            Button:
+                state: "down"
+                on_press: root.toggle(4)
+            ToggleButton:
+                id: servo_j5
                 text: "J5"
-            Button:
+                state: "down"
+                on_press: root.toggle(5)
+            ToggleButton:
+                id: servo_j6
                 text: "J6" 
+                state: "down"
+                on_press: root.toggle(6)
             Label:
                 text: ""
     
         BoxLayout:
+            orientation: "horizontal"
+            size_hint: 1, 0.2
+            Button:
+                text: "Add step"
+                on_press: root.save_position("add")
+            
+            Button:
+                text: "Insert step"
+                on_press: root.save_position("insert")
 
             Button:
-                text: "Save position"
+                text: "|<-"
+                on_press: root.go_to_pos(0)
+            Button:
+                text: "<-"
+                on_press: root.move_one_step("reverse")
+            Button:
+                text: "Replay"
+                on_press: root.replay()
+
+            Button:
+                text: "->"
+                on_press: root.move_one_step("forward")
+
+
             
         Label:
             text: "Set join angle"
+            size_hint: 0.2, 0.2
         
         GridLayout:
             cols: 7
-            size_hint: 1, 1
-            spacing: 10
+            size_hint: 1, 0.6
+            spacing: 5
 
             Button:
                 text: "J1"
+                on_press: root.move_angle(1)
             Button:
                 text: "J2"
+                on_press: root.move_angle(2)
             Button:
                 text: "J3"
+                on_press: root.move_angle(3)
             Button:
                 text: "J4"
+                on_press: root.move_angle(4)
             Button:
                 text: "J5"
+                on_press: root.move_angle(5)
             Button:
-                text: "J6" 
-            Button:
+                text: "J6"
+                on_press: root.move_angle(6) 
+            Label:
                 text: "Spd"
 
             TextInput:
+                id: angle_j1
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_j2
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_j3
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_j4
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_j5
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_j6
+                input_filter: "float"
+                size_hint: 1, 0.5
 
             TextInput:
+                id: angle_speed
+                text: "30"
+                size_hint: 1, 0.5
 
-        Button:
-            text: "Send angles to robot"
+            Label:
+                id: lbl_angle_j1
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: lbl_angle_j2
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: lbl_angle_j3
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: lbl_angle_j4
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: lbl_angle_j5
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: lbl_angle_j6
+                text: "0"
+                size_hint: 1, 0.2
+            Label:
+                id: dummy1
+                text: ""
+                size_hint: 1, 0.2
 
+
+        GridLayout:
+            cols: 4
+            size_hint: 1, 0.2
+            spacing: 5
+
+            Button:
+                text: "Send angles to robot"
+                on_press: root.move_angles()
+                
+            ToggleButton:
+                id: angle_sync
+                text: "sync OFF"
+                on_state: 
+                    self.text = "sync ON" if self.state == "down" else "Sync OFF"
+
+            Button:
+                text: "Get angles"
+                on_press: root.get_angles()
+
+            Button:
+                text: "Copy angles"
+                on_press: root.copy_angles()
+
+        GridLayout:
+            cols: 7
+            size_hint: 1, 0.5
+            spacing: 5
+
+            TextInput:
+                id: jog_angle_j1
+                input_filter: "float"
+                text: "3"
+
+            TextInput:
+                id: jog_angle_j2
+                input_filter: "float"
+                text: "3"
+
+            TextInput:
+                id: jog_angle_j3
+                input_filter: "float"
+                text: "3"
+
+            TextInput:
+                id: jog_angle_j4
+                input_filter: "float"
+                text: "3"
+
+            TextInput:
+                id: jog_angle_j5
+                input_filter: "float"
+                text: "3"
+
+            TextInput:
+                id: jog_angle_j6
+                input_filter: "float"
+                text: "3"
+
+            Label:
+                text: ""
+
+        GridLayout:
+            cols: 14
+            size_hint: 1, 0.1
+            spacing: 5
+
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(1, float(jog_angle_j1.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(1, -float(jog_angle_j1.text))
+
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(2, float(jog_angle_j2.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(2, -float(jog_angle_j2.text))
+
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(3, float(jog_angle_j3.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(3, -float(jog_angle_j3.text))
+            
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(4, float(jog_angle_j4.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(4, -float(jog_angle_j4.text))
+
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(5, float(jog_angle_j5.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(5, -float(jog_angle_j5.text))
+        
+            Button:
+                text: "+"
+                on_press: root.jog_join_angle(6, float(jog_angle_j6.text))
+
+            Button:
+                text: "-"
+                on_press: root.jog_join_angle(6, -float(jog_angle_j6.text))
+            
+            Label:
+                text: ""
+            Label:
+                text: ""
         
 
             
